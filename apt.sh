@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# apt.sh: the only place apt packages are installed. Nothing else, just apt.
-# Target: Debian 13 (trixie). Packages are not pinned: apt installs the
-# current version from the distro's archive.
+# Installs the apt packages. Target: Debian 13 (trixie), versions not pinned.
 set -euo pipefail
 
 PACKAGES=(
   git
+  tmux
 )
 
 sudo apt-get update

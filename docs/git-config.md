@@ -1,9 +1,7 @@
 # Git config catalog
 
-Everything in `dot_config/git/config` is a change from git's built-in behavior.
-This file says, for each one: what git does without it, what changes, and the
-catch. If something here surprises you on another machine, that machine
-doesn't have this config.
+Every setting in `dot_config/git/config` changes git's built-in behavior. For
+each one: what git does without it, what changes, and the catch.
 
 Most come from [How Core Git Developers Configure Git](https://blog.gitbutler.com/how-git-core-devs-configure-git) (Scott Chacon, 2025).
 
@@ -55,7 +53,6 @@ Most come from [How Core Git Developers Configure Git](https://blog.gitbutler.co
 - **Without it:** Myers algorithm. Correct but often pairs the wrong lines (lone braces, blank lines),
   making a small change look like a big one.
 - **With it:** anchors on rare lines first, so hunks line up with what you actually changed.
-- **Catch:** none worth noting; git's own developers use it.
 
 ### `diff.colorMoved = plain`
 - **Without it:** a block you moved shows as one red deletion and one green addition.

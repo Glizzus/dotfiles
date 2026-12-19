@@ -1,6 +1,10 @@
-# Global mise config. chezmoi places this at ~/.config/mise/config.toml
+# Global mise config, managed by chezmoi. mise installs nothing by default.
 [tools]
-# xdiffy: prebuilt binary from GitHub releases (first release pending)
+# Office file differ for git. Prebuilt binary from GitHub releases.
 "github:Glizzus/xdiffy" = "latest"
-# delta: syntax-highlighting pager for git diffs (mise registry)
+# Pager for git diffs.
 delta = "latest"
+# Runtime for the npm tools below.
+node = "lts"
+# pi coding agent (the `pi` command).
+"npm:@earendil-works/pi-coding-agent" = "latest"

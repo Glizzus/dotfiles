@@ -1,0 +1,5 @@
+# TPM (tmux plugin manager), cloned with git on `chezmoi apply`.
+# Cloned once; `chezmoi apply --refresh-externals` pulls.
+[".tmux/plugins/tpm"]
+type = "git-repo"
+url = "https://github.com/tmux-plugins/tpm.git"

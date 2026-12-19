@@ -1,10 +1,10 @@
-# worktrunk (wt) user config. chezmoi places this at ~/.config/worktrunk/config.toml
-# For repo foo: ../foo.worktrees/<branch>, slashes in branch names become "-"
+# worktrunk (wt) config, managed by chezmoi. Every setting here differs from wt's default.
+
+# For repo foo: ../foo.worktrees/<branch>. Slashes in branch names become "-".
 worktree-path = "{{ repo_path }}/../{{ repo }}.worktrees/{{ branch | sanitize }}"
 
-# pre-switch: runs in the current worktree before every `wt switch`, and blocks.
-# Fetches just the destination branch from the remote, so switching to a branch
-# that so far exists only on the remote works. `|| true` keeps you working offline
-# or when the branch is local-only. ({{ branch }} is the destination branch.)
+# Before each `wt switch`, fetch the destination branch so one that exists only
+# on the remote can be switched to. `|| true` keeps offline and local-only
+# branches working.
 [pre-switch]
 fetch-branch = "{% if branch %}git fetch --quiet {{ remote | default('origin') }} {{ branch }} 2>/dev/null || true{% endif %}"

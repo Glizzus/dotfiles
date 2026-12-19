@@ -1,62 +1,56 @@
-# Git global config (XDG location). chezmoi places this at ~/.config/git/config
-#
-# EVERY setting below is something git does NOT do on its own. If a behavior
-# comes from this file, it is marked here. See docs/git-config.md for the
-# full explanation of each one, what git does without it, and why it's here.
-# Most are from "How Core Git Developers Configure Git" (Scott Chacon, GitButler).
+# Git global config, managed by chezmoi. Every setting here differs from git's
+# (or delta's) default. docs/git-config.md explains each one.
 
-# --- Spreadsheets and Word documents: diffed by xdiffy, not as binary --------
-# NOT DEFAULT. Paired with ~/.config/git/attributes, which routes
-# *.xlsx/*.xlsm/*.xltx/*.xltm/*.docx/*.docm/*.dotx/*.dotm here.
+# Office files
 [diff "xdiffy"]
-	command = xdiffy
+	command = xdiffy                   # Diffs the files ~/.config/git/attributes tags diff=xdiffy.
 
-# --- delta as the pager (delta's own recommended setup) ----------------------
+# Pager
 [core]
-	pager = delta                      # NOT DEFAULT. Default pager is less.
+	pager = delta                      # Syntax-highlighted diffs.
 [interactive]
-	diffFilter = delta --color-only    # NOT DEFAULT. Colors `git add -p` hunks.
+	diffFilter = delta --color-only    # Same highlighting in `git add -p`.
 [delta]
-	navigate = true                    # delta option: n / N jump between files.
+	navigate = true                    # n / N jump between files.
 
-# --- Listings ----------------------------------------------------------------
+# Listings
 [column]
-	ui = auto                          # NOT DEFAULT. branch/tag/status lists in columns.
+	ui = auto                          # branch/tag/status lists in columns.
 [branch]
-	sort = -committerdate              # NOT DEFAULT. Newest-touched branch first.
+	sort = -committerdate              # Most recently committed branch first.
 [tag]
-	sort = version:refname             # NOT DEFAULT. v1.10 sorts after v1.9.
+	sort = version:refname             # v1.10 sorts after v1.9.
 [init]
-	defaultBranch = main               # NOT DEFAULT. Default is master (with a warning).
+	defaultBranch = main               # New repos start on main.
 
-# --- Diffs -------------------------------------------------------------------
+# Diffs
 [diff]
-	algorithm = histogram              # NOT DEFAULT. Default is myers.
-	colorMoved = plain                 # NOT DEFAULT. Moved lines get their own color.
-	mnemonicPrefix = true              # NOT DEFAULT. i/ w/ c/ prefixes instead of a/ b/.
+	algorithm = histogram              # Hunks line up better with the actual change.
+	colorMoved = plain                 # Moved lines get their own color.
+	mnemonicPrefix = true              # i/ w/ c/ prefixes instead of a/ b/.
 
-# --- Push / fetch ------------------------------------------------------------
+# Push and fetch
 [push]
-	autoSetupRemote = true             # NOT DEFAULT. First push sets upstream itself.
-	followTags = true                  # NOT DEFAULT. Annotated tags ride along on push.
+	autoSetupRemote = true             # First push sets the upstream.
+	followTags = true                  # Annotated tags go along with a push.
 [fetch]
-	prune = true                       # NOT DEFAULT. Drops origin/x when x is deleted.
-	pruneTags = true                   # NOT DEFAULT. Drops local tags deleted on remote.
-	all = true                         # NOT DEFAULT. `git fetch` = fetch every remote.
+	prune = true                       # Drops origin/x once x is deleted on the remote.
+	pruneTags = true                   # Drops local tags the remote no longer has.
+	all = true                         # `git fetch` fetches every remote.
 
-# --- Commit / rebase / merge -------------------------------------------------
+# Commit, rebase, merge
 [commit]
-	verbose = true                     # NOT DEFAULT. Diff shown under the message editor.
+	verbose = true                     # Diff shown in the commit message editor.
 [rebase]
-	autoSquash = true                  # NOT DEFAULT. fixup!/squash! commits auto-arranged.
-	autoStash = true                   # NOT DEFAULT. Dirty tree stashed around rebase.
-	updateRefs = true                  # NOT DEFAULT. Stacked branches move with a rebase.
+	autoSquash = true                  # fixup!/squash! commits move under their target.
+	autoStash = true                   # Uncommitted changes are stashed around a rebase.
+	updateRefs = true                  # Stacked branches move with a rebase.
 [rerere]
-	enabled = true                     # NOT DEFAULT. Remembers conflict resolutions.
-	autoupdate = true                  # NOT DEFAULT. Stages a remembered resolution.
+	enabled = true                     # Remembers conflict resolutions.
+	autoupdate = true                  # Stages a remembered resolution.
 [merge]
-	conflictStyle = zdiff3             # NOT DEFAULT. Conflicts also show the base version.
+	conflictStyle = zdiff3             # Conflicts also show the base version.
 
-# --- Typos -------------------------------------------------------------------
+# Typos
 [help]
-	autocorrect = prompt               # NOT DEFAULT. "Did you mean X? [y/N]".
+	autocorrect = prompt               # Asks before running the corrected command.
