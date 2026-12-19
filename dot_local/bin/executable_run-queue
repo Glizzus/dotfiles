@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# run-queue: runs each prompt in a directory through its own pi process, so
+# every prompt starts with a fresh context. Stops at the first failure.
+#
+# Usage: run-queue [queue-dir [pi options...]]   (default queue-dir: ./queue)
+# Prompts are the *.md files, run in name order. Output, errors and session
+# transcripts go to runs/<timestamp>/ under the current directory.
+set -u
+shopt -s nullglob
+
+QUEUE=${1:-./queue}
+shift || true
+
+files=("$QUEUE"/*.md)
+if (( ${#files[@]} == 0 )); then
+  echo "run-queue: no .md prompts in $QUEUE" >&2
+  exit 1
+fi
+
+RUN="runs/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$RUN"
+
+for f in "${files[@]}"; do
+  name=$(basename "$f" .md)
+  echo "=== $name  $(date +%T)" | tee -a "$RUN/index.log"
+  # `--` lets a prompt start with "-". stdin is closed because pi would
+  # prepend whatever is piped into run-queue to the prompt.
+  pi --print --session-dir "$RUN/sessions" --name "$name" "$@" -- "$(cat "$f")" \
+    < /dev/null > "$RUN/$name.out" 2> "$RUN/$name.err"
+  status=$?
+  echo "    exit $status  $(date +%T)" | tee -a "$RUN/index.log"
+  if (( status != 0 )); then
+    echo "run-queue: $name failed, see $RUN/$name.err" >&2
+    exit "$status"
+  fi
+done

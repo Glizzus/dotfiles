@@ -14,6 +14,7 @@ chezmoi's naming applies: `dot_config/...` lands at `~/.config/...`.
 | `.chezmoiexternal.toml` | Clones TPM to `~/.tmux/plugins/tpm`; fetches the agent skills i-have-adhd and ponytail to `~/.agents/skills` |
 | `.chezmoidata/mcp.toml` | MCP servers shared by pi and Copilot CLI: Playwright, pinned |
 | `dot_pi/agent/mcp.json.tmpl`, `dot_copilot/mcp-config.json.tmpl` | Render that list in each tool's format |
+| `dot_local/bin/executable_run-queue` | `run-queue`: runs a directory of prompts through pi, one fresh process each |
 | `run_onchange_after_install-tmux-plugins.sh.tmpl` | Installs the tmux plugins when `tmux.conf` changes |
 | `run_onchange_after_install-playwright-browser.sh.tmpl` | Downloads the Chromium build the pinned Playwright MCP needs |
 | `apt.sh` | apt packages: git, tmux, Chromium's libraries |
