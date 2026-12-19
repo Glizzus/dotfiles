@@ -6,9 +6,12 @@
 
 ## Plugins
 
-chezmoi clones TPM to `~/.tmux/plugins/tpm` (`.chezmoiexternal.toml`). TPM does
-not install the other plugins by itself: press `prefix + I` once in tmux.
-Because the config is at `~/.config/tmux/tmux.conf`, TPM puts them in
+chezmoi clones TPM to `~/.tmux/plugins/tpm` (`.chezmoiexternal.toml`). A chezmoi
+script, `run_onchange_after_install-tmux-plugins.sh.tmpl`, then runs TPM's
+`bin/install_plugins`, on the first apply and again whenever `tmux.conf`
+changes. It needs tmux installed, so run `apt.sh` first.
+
+Because the config is at `~/.config/tmux/tmux.conf`, TPM puts the plugins in
 `~/.config/tmux/plugins/`, not next to itself.
 
 ## What tmux-sensible changes

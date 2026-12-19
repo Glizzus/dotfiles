@@ -12,6 +12,7 @@ chezmoi's naming applies: `dot_config/...` lands at `~/.config/...`.
 | `dot_config/git/attributes` | Routes Excel and Word files to xdiffy |
 | `dot_config/tmux/tmux.conf` | Extended keys, tmux-sensible via TPM ([docs/tmux.md](docs/tmux.md)) |
 | `.chezmoiexternal.toml` | Clones TPM to `~/.tmux/plugins/tpm` |
+| `run_onchange_after_install-tmux-plugins.sh.tmpl` | Installs the tmux plugins when `tmux.conf` changes |
 | `apt.sh` | apt packages: git, tmux |
 | `install.sh` | Installs chezmoi, which applies this repo |
 
@@ -22,12 +23,10 @@ base=https://raw.githubusercontent.com/Glizzus/dotfiles/main
 curl -fsSL -o apt.sh "$base/apt.sh"
 curl -fsSL -o install.sh "$base/install.sh"
 less apt.sh install.sh   # read them first
-bash apt.sh              # git must be there before chezmoi clones TPM
+bash apt.sh              # chezmoi needs git and tmux to set up the tmux plugins
 sh install.sh
 mise install
 ```
-
-Then press `prefix + I` in tmux to install its plugins.
 
 ## Open items
 

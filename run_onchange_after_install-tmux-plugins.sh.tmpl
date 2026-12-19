@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Installs the plugins listed in tmux.conf, as prefix + I would.
+# chezmoi re-runs this when tmux.conf changes: {{ include "dot_config/tmux/tmux.conf" | sha256sum }}
+set -euo pipefail
+
+if ! command -v tmux >/dev/null; then
+  echo "tmux is not installed: run apt.sh, then chezmoi apply" >&2
+  exit 1
+fi
+
+"$HOME/.tmux/plugins/tpm/bin/install_plugins"
