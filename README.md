@@ -11,13 +11,18 @@ Layout follows chezmoi's source-state naming: `dot_config/...` becomes `~/.confi
 | `dot_config/git/config` | `~/.config/git/config` | xdiffy driver, delta pager, and non-default git behavior (see `docs/git-config.md`) |
 | `dot_config/git/attributes` | `~/.config/git/attributes` | Routes Excel and Word files to xdiffy |
 | `apt.sh` | (run once) | apt packages only, currently git |
+| `install.sh` | (run once) | Bootstrap: installs chezmoi, which applies this repo |
 
 ## Apply on a fresh box
 
 ```sh
-chezmoi init --apply <this repo>
+curl -fsSL -o install.sh https://raw.githubusercontent.com/Glizzus/dotfiles/main/install.sh
+less install.sh   # read it first
+sh install.sh
 mise install
 ```
+
+Nothing here pipes a download straight into a shell.
 
 ## Open items
 
