@@ -1,0 +1,3 @@
+# worktrunk (wt) user config. chezmoi places this at ~/.config/worktrunk/config.toml
+# For repo foo: ../foo.worktrees/<branch>, slashes in branch names become "-"
+worktree-path = "{{ repo_path }}/../{{ repo }}.worktrees/{{ branch | sanitize }}"

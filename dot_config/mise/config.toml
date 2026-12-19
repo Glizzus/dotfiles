@@ -1,0 +1,4 @@
+# Global mise config. chezmoi places this at ~/.config/mise/config.toml
+[tools]
+# xdiffy: prebuilt binary from GitHub releases (first release pending)
+"github:Glizzus/xdiffy" = "latest"
