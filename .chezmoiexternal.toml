@@ -3,3 +3,20 @@
 [".tmux/plugins/tpm"]
 type = "git-repo"
 url = "https://github.com/tmux-plugins/tpm.git"
+
+# Agent skills, read by pi and Copilot CLI from ~/.agents/skills. Each is one
+# directory from its repo, pinned to a commit: to update, read the new
+# SKILL.md, then change the hash.
+[".agents/skills/i-have-adhd"]
+type = "archive"
+url = "https://github.com/ayghri/i-have-adhd/archive/658a9d0ff51e087300d864d8fa3569426337f997.tar.gz"
+exact = true
+stripComponents = 3
+include = ["*/skills/i-have-adhd/**"]
+
+[".agents/skills/ponytail"]
+type = "archive"
+url = "https://github.com/DietrichGebert/ponytail/archive/c01848810e995f356b91dfcf5d1d24fa8c5dda67.tar.gz"
+exact = true
+stripComponents = 3
+include = ["*/skills/ponytail/**"]

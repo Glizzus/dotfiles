@@ -1,0 +1,5 @@
+# MCP servers shared by pi and Copilot CLI. Rendered into
+# ~/.pi/agent/mcp.json and ~/.copilot/mcp-config.json.
+[mcp.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]

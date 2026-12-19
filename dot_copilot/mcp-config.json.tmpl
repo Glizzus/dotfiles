@@ -1,0 +1,7 @@
+{{- /* Copilot wants a type and a tools list on every server. */ -}}
+{{- $servers := dict -}}
+{{- range $name, $server := .mcp -}}
+{{-   $type := hasKey $server "url" | ternary "http" "local" -}}
+{{-   $_ := set $servers $name (merge (dict "type" $type "tools" (list "*")) $server) -}}
+{{- end -}}
+{{ dict "mcpServers" $servers | toPrettyJson }}
