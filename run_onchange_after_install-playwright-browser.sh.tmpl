@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Downloads the Chromium build the pinned Playwright MCP needs, into
+# ~/.cache/ms-playwright. chezmoi re-runs this when the pin changes or mise
+# first appears.
+set -euo pipefail
+{{ if lookPath "mise" -}}
+mise exec node@lts -- npx -y {{ index .mcp.playwright.args 0 | quote }} install-browser chromium
+{{- else -}}
+echo "Playwright browser not installed: mise is missing. Install mise, then run chezmoi apply." >&2
+{{- end }}

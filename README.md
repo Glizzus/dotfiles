@@ -12,10 +12,11 @@ chezmoi's naming applies: `dot_config/...` lands at `~/.config/...`.
 | `dot_config/git/attributes` | Routes Excel and Word files to xdiffy |
 | `dot_config/tmux/tmux.conf` | Extended keys, tmux-sensible via TPM ([docs/tmux.md](docs/tmux.md)) |
 | `.chezmoiexternal.toml` | Clones TPM to `~/.tmux/plugins/tpm`; fetches the agent skills i-have-adhd and ponytail to `~/.agents/skills` |
-| `.chezmoidata/mcp.toml` | MCP servers shared by pi and Copilot CLI: Playwright |
+| `.chezmoidata/mcp.toml` | MCP servers shared by pi and Copilot CLI: Playwright, pinned |
 | `dot_pi/agent/mcp.json.tmpl`, `dot_copilot/mcp-config.json.tmpl` | Render that list in each tool's format |
 | `run_onchange_after_install-tmux-plugins.sh.tmpl` | Installs the tmux plugins when `tmux.conf` changes |
-| `apt.sh` | apt packages: git, tmux |
+| `run_onchange_after_install-playwright-browser.sh.tmpl` | Downloads the Chromium build the pinned Playwright MCP needs |
+| `apt.sh` | apt packages: git, tmux, Chromium's libraries |
 | `install.sh` | Installs chezmoi, which applies this repo |
 
 ## Apply on a fresh box
@@ -28,6 +29,7 @@ less apt.sh install.sh   # read them first
 bash apt.sh              # chezmoi needs git and tmux to set up the tmux plugins
 sh install.sh
 mise install
+chezmoi apply            # again, now that mise is there: downloads Playwright's Chromium
 ```
 
 ## Open items

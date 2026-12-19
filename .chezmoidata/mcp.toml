@@ -1,5 +1,8 @@
 # MCP servers shared by pi and Copilot CLI. Rendered into
 # ~/.pi/agent/mcp.json and ~/.copilot/mcp-config.json.
+
+# Pinned: each release needs one exact Chromium build, which
+# run_onchange_after_install-playwright-browser.sh.tmpl downloads.
 [mcp.playwright]
 command = "npx"
-args = ["@playwright/mcp@latest"]
+args = ["@playwright/mcp@0.0.88", "--browser", "chromium"]
