@@ -1,0 +1,62 @@
+# Git global config (XDG location). chezmoi places this at ~/.config/git/config
+#
+# EVERY setting below is something git does NOT do on its own. If a behavior
+# comes from this file, it is marked here. See docs/git-config.md for the
+# full explanation of each one, what git does without it, and why it's here.
+# Most are from "How Core Git Developers Configure Git" (Scott Chacon, GitButler).
+
+# --- Spreadsheets and Word documents: diffed by xdiffy, not as binary --------
+# NOT DEFAULT. Paired with ~/.config/git/attributes, which routes
+# *.xlsx/*.xlsm/*.xltx/*.xltm/*.docx/*.docm/*.dotx/*.dotm here.
+[diff "xdiffy"]
+	command = xdiffy
+
+# --- delta as the pager (delta's own recommended setup) ----------------------
+[core]
+	pager = delta                      # NOT DEFAULT. Default pager is less.
+[interactive]
+	diffFilter = delta --color-only    # NOT DEFAULT. Colors `git add -p` hunks.
+[delta]
+	navigate = true                    # delta option: n / N jump between files.
+
+# --- Listings ----------------------------------------------------------------
+[column]
+	ui = auto                          # NOT DEFAULT. branch/tag/status lists in columns.
+[branch]
+	sort = -committerdate              # NOT DEFAULT. Newest-touched branch first.
+[tag]
+	sort = version:refname             # NOT DEFAULT. v1.10 sorts after v1.9.
+[init]
+	defaultBranch = main               # NOT DEFAULT. Default is master (with a warning).
+
+# --- Diffs -------------------------------------------------------------------
+[diff]
+	algorithm = histogram              # NOT DEFAULT. Default is myers.
+	colorMoved = plain                 # NOT DEFAULT. Moved lines get their own color.
+	mnemonicPrefix = true              # NOT DEFAULT. i/ w/ c/ prefixes instead of a/ b/.
+
+# --- Push / fetch ------------------------------------------------------------
+[push]
+	autoSetupRemote = true             # NOT DEFAULT. First push sets upstream itself.
+	followTags = true                  # NOT DEFAULT. Annotated tags ride along on push.
+[fetch]
+	prune = true                       # NOT DEFAULT. Drops origin/x when x is deleted.
+	pruneTags = true                   # NOT DEFAULT. Drops local tags deleted on remote.
+	all = true                         # NOT DEFAULT. `git fetch` = fetch every remote.
+
+# --- Commit / rebase / merge -------------------------------------------------
+[commit]
+	verbose = true                     # NOT DEFAULT. Diff shown under the message editor.
+[rebase]
+	autoSquash = true                  # NOT DEFAULT. fixup!/squash! commits auto-arranged.
+	autoStash = true                   # NOT DEFAULT. Dirty tree stashed around rebase.
+	updateRefs = true                  # NOT DEFAULT. Stacked branches move with a rebase.
+[rerere]
+	enabled = true                     # NOT DEFAULT. Remembers conflict resolutions.
+	autoupdate = true                  # NOT DEFAULT. Stages a remembered resolution.
+[merge]
+	conflictStyle = zdiff3             # NOT DEFAULT. Conflicts also show the base version.
+
+# --- Typos -------------------------------------------------------------------
+[help]
+	autocorrect = prompt               # NOT DEFAULT. "Did you mean X? [y/N]".

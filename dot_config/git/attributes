@@ -1,0 +1,11 @@
+# Global git attributes (XDG location, read by default). chezmoi places this at ~/.config/git/attributes
+# Excel workbooks
+*.xlsx diff=xdiffy
+*.xlsm diff=xdiffy
+*.xltx diff=xdiffy
+*.xltm diff=xdiffy
+# Word documents
+*.docx diff=xdiffy
+*.docm diff=xdiffy
+*.dotx diff=xdiffy
+*.dotm diff=xdiffy

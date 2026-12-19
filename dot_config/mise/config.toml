@@ -2,3 +2,5 @@
 [tools]
 # xdiffy: prebuilt binary from GitHub releases (first release pending)
 "github:Glizzus/xdiffy" = "latest"
+# delta: syntax-highlighting pager for git diffs (mise registry)
+delta = "latest"
