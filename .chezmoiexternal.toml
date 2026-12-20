@@ -20,3 +20,18 @@ url = "https://github.com/DietrichGebert/ponytail/archive/c01848810e995f356b91df
 exact = true
 stripComponents = 3
 include = ["*/skills/ponytail/**"]
+
+# mise, the tool manager (the `mise` command). Pinned, and checked against the
+# sums in the release's SHASUMS256.txt. To update: pick a release, copy the
+# linux-x64 and linux-arm64 sums from its SHASUMS256.txt, change all three.
+{{- $mise := dict
+      "version" "2026.12.14"
+      "amd64" (list "x64" "96d3df4db1da424866732d9b0c1b7341b9ecc7b8e683268b301369e7bd8321a3")
+      "arm64" (list "arm64" "c89d1af453f34a5042d274ea84bba4a4ac31f26ef129f1c7ce0a0d86dbb1e648") }}
+{{- $build := index $mise .chezmoi.arch }}
+[".local/bin/mise"]
+type = "archive-file"
+url = "https://github.com/jdx/mise/releases/download/v{{ $mise.version }}/mise-v{{ $mise.version }}-linux-{{ index $build 0 }}.tar.gz"
+checksum.sha256 = "{{ index $build 1 }}"
+path = "mise/bin/mise"
+executable = true

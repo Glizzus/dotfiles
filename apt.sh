@@ -5,6 +5,8 @@ set -euo pipefail
 PACKAGES=(
   git
   tmux
+  # Node.js needs it, and mise installs Node.
+  libatomic1
   # Libraries and fonts Playwright's Chromium needs on Debian 13
   # (the list in `npx playwright install-deps chromium`).
   libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64

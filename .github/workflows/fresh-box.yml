@@ -1,0 +1,27 @@
+# Sets up a fresh Debian 13 box in a container with the README's steps, then
+# tests how the result behaves (test/behavior.bats).
+name: fresh box
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # Weekly, because mise's tools are "latest" and the Debian image moves.
+  schedule:
+    - cron: "0 12 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  debian-13:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the fresh box
+        run: docker build -t fresh-box test
+      - name: Set up and test
+        # mise reads GITHUB_TOKEN for GitHub's API, which limits anonymous calls.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: docker run --rm -e GITHUB_TOKEN -v "$PWD:/src:ro" fresh-box bash /src/test/fresh-box.sh
