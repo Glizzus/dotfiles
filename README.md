@@ -7,7 +7,7 @@ chezmoi's naming applies: `dot_config/...` lands at `~/.config/...`.
 | File | Purpose |
 |---|---|
 | `dot_bashrc` | Debian's default `.bashrc`, plus `mise activate`, so mise's tools are on the path |
-| `dot_config/mise/config.toml` | Tools on the path: xdiffy, delta, node, pi |
+| `dot_config/mise/config.toml` | Tools on the path: xdiffy, delta, node, pi, worktrunk (`wt`) |
 | `dot_config/worktrunk/config.toml` | Worktrees go in `../<repo>.worktrees/<branch>` |
 | `dot_config/git/config` | xdiffy driver, delta pager, git behavior ([docs/git-config.md](docs/git-config.md)) |
 | `dot_config/git/attributes` | Routes Excel and Word files to xdiffy |
@@ -40,14 +40,9 @@ exec bash -l             # a new shell, with mise turned on
 CI sets up a fresh Debian 13 container with the steps above, then runs
 `test/behavior.bats` against it: the shell turns on mise, every tool runs, git
 diffs through delta and xdiffy, tmux loads its plugins, Chromium starts, and
-`pi-run-queue` behaves. The same, locally:
+`pi-run-queue` behaves, and `wt` puts worktrees where its config says. The same, locally:
 
 ```sh
 docker build -t fresh-box test
 docker run --rm -v "$PWD:/src:ro" fresh-box bash /src/test/fresh-box.sh
 ```
-
-## Open items
-
-- xdiffy installs once its first GitHub release is published.
-- Add worktrunk itself to mise's tools.

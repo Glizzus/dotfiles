@@ -8,3 +8,5 @@ delta = "latest"
 node = "lts"
 # pi coding agent (the `pi` command).
 "npm:@earendil-works/pi-coding-agent" = "latest"
+# Git worktree manager (the `wt` command).
+worktrunk = "latest"

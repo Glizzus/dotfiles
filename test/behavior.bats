@@ -63,7 +63,7 @@ in_terminal() {
 }
 
 @test "each mise tool runs" {
-  for tool in delta node pi xdiffy; do
+  for tool in delta node pi wt xdiffy; do
     in_terminal "$tool --version"
     echo "$tool: status $status, $output"
     [ "$status" -eq 0 ]
@@ -225,10 +225,15 @@ PI
   [[ "$stderr" == *"no .md prompts"* ]]
 }
 
-# --- not set up yet ----------------------------------------------------------
+# --- worktrunk ---------------------------------------------------------------
 
-@test "worktrunk is on the path" {
-  skip "open item: worktrunk is not in mise's tools yet"
-  in_terminal 'wt --version'
+@test "wt puts a new worktree in ../<repo>.worktrees/<branch>" {
+  new_repo
+  git commit -q --allow-empty -m one
+  in_terminal 'wt switch --create feature/x'
+  echo "status $status: $output $stderr"
   [ "$status" -eq 0 ]
+  [ -d ../repo.worktrees/feature-x ]
+  run git -C ../repo.worktrees/feature-x branch --show-current
+  [ "$output" = feature/x ]
 }
