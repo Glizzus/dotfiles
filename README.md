@@ -16,6 +16,7 @@ chezmoi's naming applies: `dot_config/...` lands at `~/.config/...`.
 | `.chezmoidata/mcp.toml` | MCP servers shared by pi and Copilot CLI: Playwright, pinned |
 | `dot_pi/agent/mcp.json.tmpl`, `dot_copilot/mcp-config.json.tmpl` | Render that list in each tool's format |
 | `dot_local/bin/executable_pi-run-queue` | `pi-run-queue`: runs a directory of prompts through pi, one fresh process each |
+| `dot_local/bin/executable_op` | `op`: runs 1Password's CLI for Windows (`op.exe`) from WSL |
 | `run_onchange_after_install-mise-tools.sh.tmpl` | Runs `mise install` when mise's config changes |
 | `run_onchange_after_install-tmux-plugins.sh.tmpl` | Installs the tmux plugins when `tmux.conf` changes |
 | `run_onchange_after_install-playwright-browser.sh.tmpl` | Downloads the Chromium build the pinned Playwright MCP needs |
@@ -35,12 +36,18 @@ sh install.sh            # chezmoi, then mise and its tools
 exec bash -l             # a new shell, with mise turned on
 ```
 
+For `op`, also install 1Password's CLI on Windows, in PowerShell:
+
+```powershell
+winget install AgileBits.1Password.CLI
+```
+
 ## Test
 
 CI sets up a fresh Debian 13 container with the steps above, then runs
 `test/behavior.bats` against it: the shell turns on mise, every tool runs, git
 diffs through delta and xdiffy, tmux loads its plugins, Chromium starts, and
-`pi-run-queue` behaves, and `wt` puts worktrees where its config says. The same, locally:
+`pi-run-queue` behaves, `op` calls `op.exe`, and `wt` puts worktrees where its config says. The same, locally:
 
 ```sh
 docker build -t fresh-box test

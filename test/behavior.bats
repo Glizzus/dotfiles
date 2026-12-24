@@ -225,6 +225,17 @@ PI
   [[ "$stderr" == *"no .md prompts"* ]]
 }
 
+# --- op ----------------------------------------------------------------------
+
+@test "op passes its arguments and exit status through op.exe" {
+  mkdir bin
+  printf '#!/bin/sh\nprintf "[%%s]" "$@"\nexit 3\n' > bin/op.exe
+  chmod +x bin/op.exe
+  PATH="$PWD/bin:$PATH" run ~/.local/bin/op read "op://My Vault/item"
+  [ "$status" -eq 3 ]
+  [ "$output" = "[read][op://My Vault/item]" ]
+}
+
 # --- worktrunk ---------------------------------------------------------------
 
 @test "wt puts a new worktree in ../<repo>.worktrees/<branch>" {
