@@ -20,6 +20,7 @@ chezmoi's naming applies: `dot_config/...` lands at `~/.config/...`.
 | `run_onchange_after_install-mise-tools.sh.tmpl` | Runs `mise install` when mise's config changes |
 | `run_onchange_after_install-tmux-plugins.sh.tmpl` | Installs the tmux plugins when `tmux.conf` changes |
 | `run_onchange_after_install-playwright-browser.sh.tmpl` | Downloads the Chromium build the pinned Playwright MCP needs |
+| `run_once_after_install-windows-op.sh` | In WSL, installs 1Password's CLI on Windows with winget, unless it is there |
 | `apt.sh` | apt packages: git, tmux, Node's libatomic1, Chromium's libraries |
 | `install.sh` | Installs chezmoi, which applies this repo |
 | `test/` | A fresh Debian 13 box in Docker, and tests of how it behaves ([.github/workflows/fresh-box.yml](.github/workflows/fresh-box.yml)) |
@@ -36,18 +37,17 @@ sh install.sh            # chezmoi, then mise and its tools
 exec bash -l             # a new shell, with mise turned on
 ```
 
-For `op`, also install 1Password's CLI on Windows, in PowerShell:
+That also installs 1Password's CLI on Windows. Before `op` works:
 
-```powershell
-winget install AgileBits.1Password.CLI
-```
+1. In 1Password for Windows, turn on Settings > Developer > Integrate with 1Password CLI.
+2. Run `wsl.exe --shutdown`, then open a new terminal, so that WSL finds `op.exe`.
 
 ## Test
 
 CI sets up a fresh Debian 13 container with the steps above, then runs
 `test/behavior.bats` against it: the shell turns on mise, every tool runs, git
 diffs through delta and xdiffy, tmux loads its plugins, Chromium starts, and
-`pi-run-queue` behaves, `op` calls `op.exe`, and `wt` puts worktrees where its config says. The same, locally:
+`pi-run-queue` behaves, `op` calls `op.exe`, winget installs it (a stand-in for winget, as CI has no Windows), and `wt` puts worktrees where its config says. The same, locally:
 
 ```sh
 docker build -t fresh-box test

@@ -236,6 +236,34 @@ PI
   [ "$output" = "[read][op://My Vault/item]" ]
 }
 
+# Runs the op.exe install script in a pretend WSL, where winget.exe logs its
+# arguments and `winget.exe list` exits with $1.
+install_op() {
+  mkdir bin
+  printf '#!/bin/sh\necho "$*" >> winget.log\n[ "$1" != list ] || exit %s\n' "$1" > bin/winget.exe
+  chmod +x bin/winget.exe
+  WSL_DISTRO_NAME=Debian PATH="$PWD/bin:$PATH" \
+    run bash "$BATS_TEST_DIRNAME/../run_once_after_install-windows-op.sh"
+}
+
+@test "in WSL, op.exe is installed with winget" {
+  install_op 1
+  [ "$status" -eq 0 ]
+  grep -q '^install .*--id AgileBits.1Password.CLI ' winget.log
+}
+
+@test "op.exe is not installed again when winget has it" {
+  install_op 0
+  [ "$status" -eq 0 ]
+  ! grep '^install' winget.log || false
+}
+
+@test "outside WSL, the op.exe install does nothing" {
+  run env -u WSL_DISTRO_NAME bash "$BATS_TEST_DIRNAME/../run_once_after_install-windows-op.sh"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
+
 # --- worktrunk ---------------------------------------------------------------
 
 @test "wt puts a new worktree in ../<repo>.worktrees/<branch>" {

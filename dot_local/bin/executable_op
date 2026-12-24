@@ -1,4 +1,4 @@
 #!/bin/sh
 # op: 1Password's CLI for Windows, called from WSL so that it unlocks through the
-# Windows app. Install it once on Windows: winget install AgileBits.1Password.CLI
+# Windows app. run_once_after_install-windows-op.sh installs it.
 exec op.exe "$@"
